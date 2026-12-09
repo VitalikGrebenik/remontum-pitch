@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ремонтум: экономика проекта</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F1EC;--card:#fff;--ink:#18181B;--mut:#5c5b57;--line:#dcdad2;--y:#FFD23F;--red:#c2261a;--grn:#1d7a3e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+h1{font:700 clamp(28px,3.6vw,42px)/1.08 Unbounded,sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font:600 clamp(18px,2vw,22px)/1.2 Unbounded,sans-serif;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 14px;max-width:70ch}
+section{margin-top:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.gist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gist div{background:var(--card);border-radius:10px;padding:16px;border-top:4px solid var(--ink)}
+.gist div.y{border-top-color:var(--y)}.gist div.r{border-top-color:var(--red)}
+.gist b{display:block;font:600 15px Unbounded,sans-serif;margin-bottom:4px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;margin-bottom:6px}
+.row label{font-size:15px}.row output{font:700 15px "JetBrains Mono",monospace;white-space:nowrap}
+.row input{grid-column:1/-1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--mut)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--mut)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--y);border:2px solid var(--ink);margin-top:-10px}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--y);border:2px solid var(--ink)}
+button{font:500 15px "Golos Text",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}button.sel{border:2px solid var(--ink);font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px var(--y)}
+.sc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.res{position:sticky;top:12px}
+.big{font:700 clamp(36px,4.6vw,60px)/1 "JetBrains Mono",monospace;white-space:nowrap}
+.big.neg{color:var(--red)}.big.pos{color:var(--grn)}
+.cap{color:var(--mut);font-size:14px;margin:6px 0 0}
+.be{font:700 clamp(24px,2.6vw,32px)/1.1 "JetBrains Mono",monospace;margin-top:18px}
+.lines{margin-top:16px;border-top:2px solid var(--ink)}
+.lines div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lines b{font:700 15px "JetBrains Mono",monospace;white-space:nowrap}
+.lines.m{display:none}
+.lines .tot{border-bottom:0;border-top:2px solid var(--ink);font-weight:600}
+.deals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.deals .card h3{font:600 15px Unbounded,sans-serif;margin:0 0 2px}
+.deals .n{font:700 clamp(24px,2.6vw,30px)/1.1 "JetBrains Mono",monospace;margin:8px 0 2px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px 9px 0;border-top:1px solid var(--line)}
+th{font-weight:600;border-top:2px solid var(--ink)}td:first-child{font-weight:600}
+td.num,th.num{text-align:right;font-family:"JetBrains Mono",monospace;white-space:nowrap}
+tr.tot td{border-top:2px solid var(--ink);font-weight:700}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pick .card{border-top:4px solid var(--y)}
+.pick ul{margin:8px 0 0;padding-left:18px}
+.verdict{background:var(--ink);color:#fff;border-radius:10px;padding:14px 18px;margin-top:12px}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.note{font-size:14px;color:var(--mut)}
+a{color:var(--ink)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:28px}
+.intro .card h3{font:600 16px Unbounded,sans-serif;margin:0 0 6px}.intro ol,.intro ul{margin:6px 0 0;padding-left:20px}
+.po{display:none}
+@media print{.scr{display:none}}
+@media print{@page{size:A4;margin:14mm}body{background:#fff;font-size:12pt}.wrap{max-width:none;padding:0}.calc,.sc,details,.lines.m{display:none!important}.po{display:block}section,.card,table,.verdict,.gist div{break-inside:avoid}.res{position:static}h2{break-after:avoid}a{text-decoration:none}}
+@media(max-width:860px){.calc,.pick{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:minmax(0,1fr)}.res{order:-1;top:0;z-index:2;box-shadow:0 2px 0 var(--line)}.res .lines{display:none}.lines.m{display:block}.res .be{margin-top:8px}.gist,.deals{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 6px 7px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Ремонтум: бесплатный ИИ-дизайн ремонта и биржа бригад</h1>
+<p class="sub">Сервис ремонта квартир в Санкт-Петербурге. Заказчику бесплатно всегда. Платит бригада: в бете всё бесплатно и для бригад, затем платный отклик (~300&nbsp;₽) и процент со сделки.</p>
+<h2>Главное: окупается на проценте со сделки, а не на откликах</h2>
+<div class="gist">
+<div class="y"><b>ИИ дешёвый</b>~150–350&nbsp;₽ на дизайн квартиры, ~50–100&nbsp;₽ на санузел. При базе это 3–15&nbsp;% дохода со сделки. В пессимисте — до трети на квартирах и больше половины на санузле: мелкие ремонты ИИ съедает.</div>
+<div><b>Деньги — в сделке</b>Отклики дают ~1&nbsp;000&nbsp;₽ с проекта и только покрывают ИИ. Процент 6&nbsp;% даёт ~13–60&nbsp;тыс.&nbsp;₽ со сделки, в среднем ~34&nbsp;тыс.&nbsp;₽.</div>
+<div class="r"><b>Три риска</b>Дорогая реклама, комиссия банка за безопасную сделку (1–3 %) и договорённость заказчика с бригадой мимо сервиса.</div>
+</div>
+
+<section>
+<h2>Посчитать месяц</h2>
+<p class="sub">Шесть главных допущений, все — оценки.<span class="scr"> Остальное заложено базовыми значениями — внизу калькулятора.</span></p>
+<div class="calc">
+<div class="card">
+<div class="sc" id="sc"></div>
+<div id="ctrls"></div>
+<div class="lines m" id="lines2"></div>
+<details><summary>Что заложено ещё</summary><p class="note">ИИ — 165 ₽ на заказчика (половина квартир по 250 ₽, половина точечных по 80 ₽). Отклики — 270 ₽ на заказчика (30 % публикуют проект, 5 откликов по 300 ₽, 60 % платные; на старте меньше: первые 3 отклика бригады бесплатны, без ответа за 3 дня отклик возвращается). Комиссию банка за безопасную сделку 1,5 % оборота платим мы.</p></details>
+</div>
+<div class="card res">
+<div class="big" id="profit" aria-live="polite">0</div><p class="cap">прибыль в месяц</p>
+<div class="be" id="be">0</div><p class="cap" id="beCap">заказчиков в месяц — точка безубыточности</p>
+<div class="lines" id="lines"></div>
+</div>
+</div>
+
+</section>
+
+<section>
+<h2>Что приносит одна сделка</h2>
+<p class="sub">При допущениях из калькулятора. Расход на сделку — привлечение и ИИ на всех, кто нарисовал дизайн, за вычетом откликов, плюс банк. Постоянные расходы сюда не входят.</p>
+<div class="deals" id="deals"></div>
+</section>
+
+<section>
+<h2>Прямой конкурент: room-gpt.ru</h2>
+<p class="sub">Цены — с их сайта, декабрь 2026. Себестоимость — оценка.</p>
+<div class="tw"><table>
+<thead><tr><th></th><th>room-gpt.ru</th><th>Ремонтум</th></tr></thead>
+<tbody>
+<tr><td>Кто платит</td><td>заказчик за генерации</td><td>бригада: отклик, потом процент</td></tr>
+<tr><td>Сколько с клиента</td><td>~40&nbsp;₽ за дизайн: 799&nbsp;₽ за 20, подписка 1&nbsp;300–5&nbsp;000&nbsp;₽/мес</td><td>0&nbsp;₽; со сделки ~13–60&nbsp;тыс.&nbsp;₽</td></tr>
+<tr><td>Маржа на картинке</td><td>~75–88 % (себестоимость ~5–10 ₽)</td><td>отрицательная: картинка — приманка</td></tr>
+<tr><td>Чем рисуют</td><td>на сайте не раскрыто</td><td>такие модели доступны и нам; выберем по качеству и цене на реальных фото</td></tr>
+<tr><td>После дизайна</td><td>«покажите мастеру» — клиент уходит</td><td>ТЗ → биржа → бригада → оплата этапами</td></tr>
+<tr><td>Главный риск</td><td>наигрался и ушёл, генерацию легко повторить</td><td>сделка мимо сервиса, долгий путь до денег</td></tr>
+</tbody></table></div>
+<div class="verdict">Их платящие клиенты уже собрались ремонтировать — это наши лучшие заказчики. Отдаём дизайн бесплатно и сразу ведём к бригаде: забираем самую ценную часть их воронки.</div>
+</section>
+
+<section>
+<h2>Технология</h2>
+<p class="sub" style="margin:0">ИИ будем брать через российских посредников с оплатой в рублях: картинка дизайна стоит ~3–10&nbsp;₽. Модель для прораба и распознавания выберем по тестам среди Claude, GPT и Gemini; модель меняется без переделки продукта. Фото комнат уходят владельцу модели за рубеж, поэтому имя, адрес и телефон заказчика в модель не передаём. Персональные данные будем хранить в РФ (152-ФЗ).</p>
+</section>
+
+<section>
+<h2>Сколько стоит запустить</h2>
+<p class="sub">Грубые вилки до беты, 3–4 месяца. Бета (первая проверочная версия) заканчивается выбором бригады и идёт без платежей. Безопасная сделка — оплата этапами через банк, деньги уходят бригаде после приёмки — следующая очередь: ещё ~1–2 месяца и договор с банком. Дизайн MVP собран с помощью ИИ, для беты его хватает.</p>
+<div class="tw"><table>
+<thead><tr><th>Статья</th><th class="num">Своими силами с ИИ-ассистентом</th><th class="num">Нанимаем</th></tr></thead>
+<tbody>
+<tr><td>Разработка первой версии</td><td class="num">60–100 тыс.</td><td class="num">2–2,8 млн</td></tr>
+<tr><td>Юридическое: ИП/ООО, оферты, персональные данные и уведомление в РКН, договор с банком</td><td class="num">40–150 тыс.</td><td class="num">80–250 тыс.</td></tr>
+<tr><td>Сервер, база, хранилище в РФ</td><td class="num">40–120 тыс.</td><td class="num">40–120 тыс.</td></tr>
+<tr><td>ИИ: тесты моделей и бета (до 300 заказчиков)</td><td class="num">~80 тыс.</td><td class="num">~80 тыс.</td></tr>
+<tr><td>Поиск и проверка бригад</td><td class="num">0–160 тыс.</td><td class="num">160–320 тыс.</td></tr>
+<tr><td>Стартовая реклама для заказчиков</td><td class="num">150–300 тыс.</td><td class="num">150–300 тыс.</td></tr>
+<tr><td>Резерв 20 %</td><td class="num">75–180 тыс.</td><td class="num">0,5–0,8 млн</td></tr>
+<tr class="tot"><td>Итого</td><td class="num">~0,45–1,1 млн ₽</td><td class="num">~3–4,6 млн ₽</td></tr>
+<tr><td>После беты: UI/UX-дизайнер пересобирает сервис (отдельная оплата)</td><td class="num">150–400 тыс.</td><td class="num">150–400 тыс.</td></tr>
+</tbody></table></div>
+<p class="note">«Своими силами» — разработка с ИИ-ассистентом для программирования, расход — его подписка. До беты без рекламы: ~0,3–0,7 млн ₽ своими силами. Дизайнер — следующий этап, в итог не входит, вилка — оценка фриланса по РФ за ~30 экранов и дизайн-систему. Зарплаты, юристы и цены хостинга — оценки, не предложения подрядчиков.</p>
+</section>
+
+<section>
+<h2>Вердикт: смысл есть, если бета подтвердит три цифры</h2>
+<div class="pick">
+<div class="card"><h3 style="font:600 16px Unbounded,sans-serif;margin:0">За</h3><ul>
+<li><b>Дизайн — дешёвая приманка.</b> ИИ стоит копейки рядом со сделкой, а room-gpt.ru доказывает, что за такой дизайн платят. Мы отдаём его бесплатно и перехватываем тех, кто уже собрался ремонтироваться.</li>
+<li><b>Сделка крупная.</b> Капремонт приносит десятки тысяч, room-gpt.ru получает с клиента сотни рублей. Запас на ошибку большой.</li>
+<li><b>Проверить дёшево.</b> До беты своими силами ~0,3–0,7&nbsp;млн&nbsp;₽, дизайн MVP уже собран; редизайн с UI/UX-дизайнером — после беты, ~150–400&nbsp;тыс.&nbsp;₽.</li></ul></div>
+<div class="card" style="border-top-color:var(--red)"><h3 style="font:600 16px Unbounded,sans-serif;margin:0">Против</h3><ul>
+<li><b>Обход платформы</b> (заказчик и бригада договариваются напрямую) — главный риск, на нём гибнут биржи ремонта. Скрытые контакты и оплата этапами помогают, но не гарантируют.</li>
+<li><b>Мелкие ремонты почти не приносят:</b> санузел ~5&nbsp;тыс.&nbsp;₽ со сделки. Деньги в капремонтах — туда и реклама.</li>
+<li><b>Привлечение:</b> дороже ~25&nbsp;тыс.&nbsp;₽ за сделку при среднем чеке — в минус. Ключ — приводить людей бесплатным дизайном через поиск и соцсети.</li>
+<li><b>Деньги не сразу:</b> бета бесплатна для всех, процент — после безопасной сделки и первых 10 сделок.</li></ul></div>
+</div>
+<div class="verdict"><b>Что делать.</b> Довести бету (без платежей) и измерить: сколько нарисовавших дошли до бригады, сколько договорились мимо сервиса, какой средний чек. Если через сервис до сделки доходит ≥5&nbsp;% нарисовавших дизайн — идея рентабельна (безубыточность около 350 заказчиков в месяц), делаем безопасную сделку. Если нет — продаём ИИ-дизайн напрямую, как room-gpt.ru: для этого почти всё уже готово.</div>
+<p class="note">Вердикт опирается на оценки рынка, а не на данные: чеки, цену клика и долю обхода ещё никто не мерил.</p>
+</section>
+
+<section>
+<h2>Что ещё не проверено</h2>
+<p class="sub" style="margin:0">Средние чеки, цена клика и конверсия рекламы, доля дошедших до сделки, комиссия банка, качество моделей на настоящих фото. Ответят тесты генерации на реальных фото и бета.</p>
+</section>
+</div>
+<script>
+{
+const AI=165,RESP=270,BANK=1.5;
+const C=[
+ ['N','Заказчиков нарисовали дизайн, в месяц',100,5000,50,600,v=>fmt(v)],
+ ['conv','Из 100 доходят до сделки через сервис',1,30,.1,8.4,v=>String(v).replace('.',',')],
+ ['chk','Средний чек ремонта',150,1500,10,560,v=>fmt(v*1000)+' ₽'],
+ ['comm','Наша комиссия',0,12,.5,6,v=>String(v).replace('.',',')+' %'],
+ ['cac','Привлечение одного заказчика',0,4000,50,500,v=>fmt(v)+' ₽'],
+ ['fix','Постоянные расходы в месяц',0,2000,25,300,v=>fmt(v*1000)+' ₽'],
+];
+const SC=[['Пессимист',{conv:2.5,chk:410,comm:5,cac:1200}],['База',{}],['Оптимист',{N:1500,conv:17,chk:660,comm:7,cac:300}]];
+const fmt=v=>Math.round(v).toLocaleString('ru');
+const rub=v=>(v<0?'−':'')+(Math.abs(v)>=1e6?(Math.abs(v)/1e6).toLocaleString('ru',{maximumFractionDigits:1})+' млн ₽':fmt(Math.abs(v))+' ₽');
+const BASE={};C.forEach(c=>BASE[c[0]]=c[5]);
+let S={...BASE},sel=1;
+if(0){if(v&&typeof v==='object'){C.forEach(c=>{const x=+v[c[0]];if(Number.isFinite(x))S[c[0]]=Math.min(c[3],Math.max(c[2],x))});sel=SC.findIndex(sc=>C.every(c=>S[c[0]]===({...BASE,...sc[1]})[c[0]]))}}
+document.getElementById('ctrls').innerHTML=C.map(c=>`<div class="row"><label for="${c[0]}">${c[1]}</label><output id="o-${c[0]}" for="${c[0]}"></output><input type="range" id="${c[0]}" min="${c[2]}" max="${c[3]}" step="${c[4]}"></div>`).join('');
+document.getElementById('sc').innerHTML=SC.map((s,i)=>`<button data-s="${i}">${s[0]}</button>`).join('');
+function calc(s,N=s.N){
+ const deals=N*s.conv/100,gmv=deals*s.chk*1000;
+ const comm=gmv*s.comm/100,bank=gmv*BANK/100,resp=N*RESP,ai=N*AI,cac=N*s.cac,fix=s.fix*1000;
+ return{deals,gmv,comm,bank,resp,ai,cac,fix,profit:comm+resp-bank-ai-cac-fix};
+}
+function render(){
+ C.forEach(c=>{document.getElementById(c[0]).value=S[c[0]];document.getElementById('o-'+c[0]).textContent=c[6](S[c[0]])});
+ document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('sel',+b.dataset.s===sel));
+ const r=calc(S),p=document.getElementById('profit');
+ p.textContent=rub(r.profit);p.className='big '+(r.profit>=0?'pos':'neg');
+ const k=(calc(S,1000).profit+S.fix*1000)/1000;
+ document.getElementById('be').textContent=k>0?Math.ceil(S.fix*1000/k).toLocaleString('ru'):'не окупается';
+ document.getElementById('beCap').textContent=k>0?'заказчиков в месяц — точка безубыточности':'каждый заказчик приносит минус при любом потоке';
+ document.getElementById('lines').innerHTML=document.getElementById('lines2').innerHTML=[
+  ['Сделок через сервис',r.deals.toLocaleString('ru',{maximumFractionDigits:1}),1],['Процент со сделок',rub(r.comm)],['Отклики',rub(r.resp)],['Привлечение',rub(-r.cac)],['ИИ',rub(-r.ai)],['Банк',rub(-r.bank)],['Постоянные',rub(-r.fix)]
+ ].map(a=>`<div><span>${a[0]}</span><b>${a[1]}</b></div>`).join('')+`<div class="tot"><span>Прибыль</span><b>${rub(r.profit)}</b></div>`;
+ const perDeal=(S.cac+AI-RESP)*100/S.conv;
+ document.getElementById('deals').innerHTML=[['Капремонт 2к','1 млн ₽',1e6],['Косметика 2к','450 тыс. ₽',4.5e5],['Санузел под ключ','220 тыс. ₽',2.2e5]].map(d=>{
+  const inc=d[2]*S.comm/100,cost=d[2]*BANK/100+perDeal,net=inc-cost;
+  return `<div class="card"><h3>${d[0]}</h3><span class="note">чек ${d[1]}</span><div class="n" style="color:${net>=0?'var(--grn)':'var(--red)'}">${rub(net)}</div><span class="note">комиссия ${rub(inc)} − банк ${rub(d[2]*BANK/100)} − привлечение и ИИ за вычетом откликов ${rub(perDeal)}</span></div>`}).join('');
+}
+document.getElementById('ctrls').addEventListener('input',e=>{if(e.target.type==='range'){S[e.target.id]=+e.target.value;sel=-1;render()}});
+document.getElementById('sc').addEventListener('click',e=>{const i=e.target.dataset.s;if(i!=null){S={...BASE,...SC[i][1]};sel=+i;render()}});
+render();
+}
+</script>
+</body>
+</html>
